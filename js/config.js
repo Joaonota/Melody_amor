@@ -94,8 +94,8 @@ window.BIRTHDAY_CONFIG = {
 
   music: {
     // Coloca o ficheiro em assets/music/. Se não existir, o leitor não aparece.
-    src: "assets/music/Kabza-De-Small-Mthunzi-Amazwe-feat.-Mawhoo.mp3",
-    title: "Amazwe · Kabza De Small, Mthunzi feat. Mawhoo",   // Nome da música (opcional)
+    src: "assets/music/3_._Delacruz_-_Sunshine_Nonsense_._Vol_1_(mp3.pm).mp3",
+    title: "Delacruz · Sunshine Nonsense, Vol. 1",   // Nome da música (opcional)
     volume: 0.5,        // 0 a 1
     playOnOpen: true    // Começa a tocar ao abrir a surpresa
   },
