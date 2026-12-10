@@ -636,7 +636,16 @@
         ready = true;
         if (revealed) box.hidden = false;
       }, { once: true });
-      audio.addEventListener("error", function () { audio = null; box.hidden = true; });
+      // Em alguns telemóveis (iPhone) o "canplay" só chega depois de começar a tocar
+      audio.addEventListener("playing", function () {
+        ready = true;
+        if (revealed) box.hidden = false;
+      });
+      audio.addEventListener("error", function () {
+        if (window.console) console.warn("Música não encontrada ou inválida:", src);
+        audio = null;
+        box.hidden = true;
+      });
       audio.addEventListener("play", update);
       audio.addEventListener("pause", update);
 
@@ -653,7 +662,30 @@
     function play() {
       if (!audio) return;
       var p = audio.play();
-      if (p && p.catch) p.catch(function () { update(); });
+      if (p && p.catch) p.catch(function (err) {
+        update();
+        if (err && err.name === "NotAllowedError") armRetry();
+      });
+    }
+
+    // O navegador bloqueou o som: tenta outra vez no próximo toque/tecla
+    var retryArmed = false;
+    function armRetry() {
+      if (retryArmed) return;
+      retryArmed = true;
+      toast("Toca em qualquer lado para ouvir a música ♪", 4500);
+      function cleanup() {
+        retryArmed = false;
+        document.removeEventListener("pointerup", retry, true);
+        document.removeEventListener("keydown", retry, true);
+      }
+      function retry(e) {
+        cleanup();
+        if (btn.contains(e.target)) return;   // o botão da música trata do próprio clique
+        play();
+      }
+      document.addEventListener("pointerup", retry, true);
+      document.addEventListener("keydown", retry, true);
     }
 
     function reveal() {
